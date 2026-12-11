@@ -5,11 +5,11 @@ from urllib.parse import urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "https://github.com/JessicaPu/TriLake"
-RAW = "https://raw.githubusercontent.com/JessicaPu/TriLake/main/"
+REPOSITORY = "https://github.com/JessicaPu/CSL-WQD"
+RAW = "https://raw.githubusercontent.com/JessicaPu/CSL-WQD/main/"
 TICK = chr(96)
 PAGES = {
-    "README_eng.md": ("index.html", "Overview"),
+    "README.md": ("index.html", "Overview"),
     "docs/CATALOG_eng.md": ("catalog.html", "Data catalog"),
     "docs/DATA_DICTIONARY_eng.md": ("data-dictionary.html", "Data dictionary"),
 }
@@ -109,10 +109,10 @@ def hero():
     return """
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> A MULTIMODAL WATER QUALITY DATASET</div>
-        <h1 id="hero-title">Three lakes.<br>One connected<br><span>dataset.</span></h1>
-        <p>Explore water quality through remote sensing, meteorology, land cover, and nighttime lights across the North American Great Lakes.</p>
-        <div class="hero-actions"><a class="button primary" href="#data-coverage">Explore the data <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/JessicaPu/TriLake/archive/refs/heads/main.zip">Download dataset <span aria-hidden="true">↓</span></a></div>
+        <div class="eyebrow"><span class="live-dot"></span> COLLABORATIVE SENSING LABORATORY</div>
+        <h1 id="hero-title">CSL WQD<br><span>Water Quality<br>Dataset</span></h1>
+        <p>A multilake multimodal dataset pairing water quality observations with remote sensing, meteorology, land cover, and nighttime lights across the North American Great Lakes.</p>
+        <div class="hero-actions"><a class="button primary" href="#data-coverage">Explore the data <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/JessicaPu/CSL-WQD/archive/refs/heads/main.zip">Download dataset <span aria-hidden="true">↓</span></a></div>
         <div class="hero-footnote">HDF5 FORMAT <span>·</span> 2016–2024 <span>·</span> 6 WATER QUALITY PARAMETERS</div>
       </div>
       <div class="lake-panel">
@@ -135,7 +135,7 @@ def build_page(source, filename, title):
     navigation = "".join(f'<a href="#{anchor}">{html.escape(label)}</a>' for label, anchor, level in headings)
     resource_links = "".join(f'<a href="{target}">{html.escape(label)} <span aria-hidden="true">↗</span></a>' for target, label in PAGES.values())
     summary = "Browse all 18 parameter files and download the data for each lake." if filename == "catalog.html" else "Field definitions, array shapes, encoding, and feature availability."
-    introduction = hero() if is_home else f'<section class="document-hero"><div class="eyebrow">TRILAKE / DOCUMENTATION</div><h1>{html.escape(title)}</h1><p>{summary}</p><a class="text-link" href="index.html">← Back to overview</a></section>'
+    introduction = hero() if is_home else f'<section class="document-hero"><div class="eyebrow">CSL WQD / DOCUMENTATION</div><h1>{html.escape(title)}</h1><p>{summary}</p><a class="text-link" href="index.html">← Back to overview</a></section>'
     document_title = "Dataset documentation" if is_home else title
     menu = "".join(f'<a href="{target}"' + (' aria-current="page"' if target == filename else "") + f'>{label}</a>' for target, label in PAGES.values())
     page = f"""<!doctype html>
@@ -143,24 +143,24 @@ def build_page(source, filename, title):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TriLake: a multimodal water quality dataset for Lakes Erie, Ontario, and Superior. 2,210 parameter samples, 18 HDF5 files, 2016–2024.">
+  <meta name="description" content="CSL WQD: the Collaborative Sensing Laboratory water quality dataset for Lakes Erie, Ontario, and Superior. 2,210 parameter samples, 18 HDF5 files, 2016–2024.">
   <meta name="theme-color" content="#0b5554">
-  <title>TriLake — {html.escape(title)}</title>
+  <title>CSL WQD — {html.escape(title)}</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#documentation">Skip to documentation</a>
-  <header class="site-header"><a class="brand" href="index.html"><img src="assets/favicon.svg" width="34" height="34" alt=""><span>TriLake<span class="brand-tag">DATASET</span></span></a><nav aria-label="Main navigation">{menu}<a class="github-link" href="{REPOSITORY}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+  <header class="site-header"><a class="brand" href="index.html"><img src="assets/favicon.svg" width="34" height="34" alt=""><span>CSL WQD<span class="brand-tag">DATASET</span></span></a><nav aria-label="Main navigation">{menu}<a class="github-link" href="{REPOSITORY}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
   <main class="page-shell">
     {introduction}
     <div class="documentation-layout" id="documentation">
-      <aside class="sidebar"><div class="sidebar-sticky"><div class="eyebrow">ON THIS PAGE</div><nav aria-label="On this page"><a href="#document-start">{html.escape(document_title)}</a>{navigation}</nav><div class="sidebar-resources"><div class="eyebrow">RESOURCES</div>{resource_links}<a href="{REPOSITORY}/blob/main/README.md">中文说明 <span aria-hidden="true">↗</span></a><a href="{REPOSITORY}/archive/refs/heads/main.zip">Download all files <span aria-hidden="true">↓</span></a></div></div></aside>
-      <article class="prose"><div class="document-kicker">TRILAKE / {html.escape(title.upper())}</div><h2 class="document-title" id="document-start">{html.escape(document_title)}</h2>{content}</article>
+      <aside class="sidebar"><div class="sidebar-sticky"><div class="eyebrow">ON THIS PAGE</div><nav aria-label="On this page"><a href="#document-start">{html.escape(document_title)}</a>{navigation}</nav><div class="sidebar-resources"><div class="eyebrow">RESOURCES</div>{resource_links}<a href="{REPOSITORY}/blob/main/README_zh.md">中文说明 <span aria-hidden="true">↗</span></a><a href="{REPOSITORY}/archive/refs/heads/main.zip">Download all files <span aria-hidden="true">↓</span></a></div></div></aside>
+      <article class="prose"><div class="document-kicker">CSL WQD / {html.escape(title.upper())}</div><h2 class="document-title" id="document-start">{html.escape(document_title)}</h2>{content}</article>
     </div>
   </main>
-  <footer class="site-footer"><a class="brand" href="index.html">TriLake</a><span>Three lakes. Multiple perspectives.</span><a href="{REPOSITORY}/blob/main/{source}">Read the source Markdown <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer"><a class="brand" href="index.html">CSL WQD</a><span>Collaborative Sensing Laboratory</span><a href="{REPOSITORY}/blob/main/{source}">Read the source Markdown <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
 """
