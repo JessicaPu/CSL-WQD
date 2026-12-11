@@ -23,4 +23,4 @@ Each file corresponds to one lake and one parameter; the sample count is the len
 | Superior | [TP](../data/Superior/TP.h5) | 168 | 2016-08-03 to 2024-09-23 | 297 | 0 | Not provided |
 | Superior | [Turb](../data/Superior/Turb.h5) | 168 | 2016-08-03 to 2024-09-23 | 297 | 0 | Available |
 
-18 files and 2,210 parameter samples in total. All files contain remote sensing patches, labels, dates, locations, and nighttime light statistics. The meteorological counts are the number of stored values and include the 3×3 grid; the dimensions after spatial aggregation will differ. For field definitions, see the [data field documentation](DATA_DICTIONARY.md).
+18 files and 2,210 parameter samples in total. All files contain remote sensing patches, labels, dates, locations, and nighttime light statistics. The meteorological counts are the number of stored values and include the 3×3 grid; the dimensions after spatial aggregation will differ. For field definitions, see the [data field documentation](DATA_DICTIONARY_eng.md).

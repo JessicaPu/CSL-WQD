@@ -92,4 +92,4 @@ with h5py.File("data/Superior/TP.h5", "r") as dataset:
     )
 ```
 
-Field paths, shapes, and dtypes can be inspected directly from the HDF5 files; for the file list and date ranges, see the [data catalog](CATALOG.md).
+Field paths, shapes, and dtypes can be inspected directly from the HDF5 files; for the file list and date ranges, see the [data catalog](CATALOG_eng.md).
