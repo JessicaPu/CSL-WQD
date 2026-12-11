@@ -1,8 +1,8 @@
-# TriLake website
+# CSL WQD website
 
-The English website is published at https://JessicaPu.github.io/TriLake/.
+The English website is published at https://jessicapu.github.io/CSL-WQD/.
 
-The site is generated from README_eng.md, docs/CATALOG_eng.md, and
+The site is generated from README.md, docs/CATALOG_eng.md, and
 docs/DATA_DICTIONARY_eng.md. Update those Markdown files, then run
 python scripts/build_site.py with Python 3.10 or newer. The builder uses
 only the Python standard library and supports these documents' Markdown.
@@ -15,3 +15,7 @@ Commit the generated HTML files after rebuilding.
 
 Data sources and attribution remain documented in the dataset README.
 This website does not assign a new license to third-party data.
+
+README.md is the default English repository overview. README_zh.md
+contains the Chinese overview. CSL WQD stands for Collaborative Sensing
+Laboratory Water Quality Dataset.
